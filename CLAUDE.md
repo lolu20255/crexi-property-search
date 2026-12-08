@@ -19,7 +19,7 @@ Nx monorepo. Tasks are in `README.md` (search page, detail page, sort/filter/pag
 
 ## Conventions
 
-- Lint is strict: 4-space indent, single quotes, semicolons, `padded-blocks`, 150 col. Match existing files (web code pads block bodies with blank lines). Run `npm run lint:web` and fix before committing.
+- Lint is strict: 4-space indent, single quotes, semicolons, `padded-blocks`, ESLint `max-len` 120 (Prettier is 150, lint wins). Match existing files (web code pads block bodies with blank lines). Run `npm run lint:web` and fix before committing.
 - Angular: signals and `input()`/`output()`, `@if`/`@for` control flow (enforced), self-closing tags, `OnPush`-friendly code (zoneless).
 - Shared DTOs/types between API and web live in one place (an Nx lib), not duplicated.
 - API validates query params (sort field whitelist, page size cap) and returns `{ items, total, page, pageSize }`.
