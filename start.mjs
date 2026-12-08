@@ -13,6 +13,8 @@ run('npm', ['ci']);
 // -- database --
 console.log('🗄️  Pushing database schema...');
 run('npm', ['exec', '--', 'drizzle-kit', 'push', '--config=apps/api/drizzle.config.ts']);
+console.log('🌱 Seeding sample properties...');
+run('npm', ['run', 'db:seed']);
 
 // -- serve --
 console.log('🚀 Starting dev server...');

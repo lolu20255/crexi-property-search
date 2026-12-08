@@ -10,11 +10,13 @@
     "build:web": "nx build web",
     "build:api": "nx build api",
     "test:web": "nx test web",
+    "test:api": "nx test api",
     "lint:web": "nx lint web",
     "affected": "nx affected -t lint test build",
     "db:generate": "drizzle-kit generate --config=apps/api/drizzle.config.ts",
     "db:push": "drizzle-kit push --config=apps/api/drizzle.config.ts",
     "db:studio": "drizzle-kit studio --config=apps/api/drizzle.config.ts",
+    "db:seed": "ts-node --project apps/api/tsconfig.app.json apps/api/src/db/seed.ts",
     "generate": "nx g",
     "nx": "nx",
     "prepare": "husky"
