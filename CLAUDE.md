@@ -15,7 +15,7 @@ Nx monorepo. Tasks are in `README.md` (search page, detail page, sort/filter/pag
 - **Chat bot**: Claude API via the Anthropic SDK, called only from NestJS. Key in `ANTHROPIC_API_KEY` (`.env`, never committed). The property record is injected as context; replies stream to the widget.
 - **Seed data**: deterministic generated TypeScript seed (`npm run db:seed`), a few hundred properties so pagination is meaningful. Wired into `start.mjs`.
 - **Frontend state**: `@ngrx/signals` `signalStore`. Search filters, sort and page are mirrored in URL query params.
-- **Git**: local only, one commit per feature slice. Never push.
+- **Git**: one commit per feature slice on `main`, pushed to the public GitHub repo. Never commit secrets (`.env`).
 
 ## Conventions
 
