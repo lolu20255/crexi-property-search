@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "crx",
   "sourceRoot": "apps/web/src",
-  "tags": [],
+  "tags": ["type:feature"],
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:application",

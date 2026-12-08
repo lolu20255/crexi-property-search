@@ -1,0 +1,32 @@
+<a
+    [attr.aria-label]="accessibleLabel()"
+    [routerLink]="['/properties', property().id]"
+    class="group block h-full rounded-xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+>
+    <mat-card appearance="outlined" class="h-full overflow-hidden transition-shadow group-hover:shadow-lg">
+        <div class="relative aspect-[4/3] bg-slate-100">
+            @if (property().thumbnailUrl; as thumbnailUrl) {
+                <img
+                    [alt]="'Photo of ' + property().name"
+                    [ngSrc]="thumbnailUrl"
+                    [priority]="priority()"
+                    class="object-cover"
+                    fill
+                    sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                />
+            } @else {
+                <div class="flex h-full items-center justify-center text-sm text-slate-500">No photo available</div>
+            }
+            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-slate-800 shadow-sm">
+                {{ property().propertyType | propertyTypeLabel }}
+            </span>
+        </div>
+        <mat-card-content class="flex flex-col gap-1 pt-3!">
+            <p [class.text-slate-500]="property().price === null" [class.text-slate-900]="property().price !== null" class="text-lg font-semibold">
+                {{ priceLabel() }}
+            </p>
+            <h3 class="line-clamp-1 text-base font-medium text-slate-900 group-hover:underline">{{ property().name }}</h3>
+            <p class="line-clamp-2 text-sm text-slate-600">{{ fullAddress() }}</p>
+        </mat-card-content>
+    </mat-card>
+</a>
