@@ -1,11 +1,11 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { Paginated, Property, PropertySummary } from '@crexi/shared/models';
+import { Paginated, Property, PropertySearchQuery, PropertySummary } from '@crexi/shared/models';
 import { count, eq, getTableColumns, sql } from 'drizzle-orm';
 import { AppDatabase } from '../../db';
 import { DATABASE } from '../../db/database.module';
 import { properties, propertyImages } from '../../db/schema';
 import { toProperty, toPropertySummary } from './property.mapper';
-import { buildOrderBy, PropertySearchQuery } from './property-search';
+import { buildOrderBy } from './property-search';
 
 @Injectable()
 export class PropertiesService {
