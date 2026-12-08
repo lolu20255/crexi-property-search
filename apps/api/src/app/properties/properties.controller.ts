@@ -1,7 +1,7 @@
 import { Controller, DefaultValuePipe, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
-import { Paginated, Property, PropertySummary } from '@crexi/shared/models';
+import { DEFAULT_PAGE_SIZE, Paginated, Property, PropertySummary } from '@crexi/shared/models';
 import { PropertiesService } from './properties.service';
-import { DEFAULT_PAGE_SIZE, normalizeSearchQuery } from './property-search';
+import { normalizeSearchQuery } from './property-search';
 
 @Controller('properties')
 export class PropertiesController {
