@@ -51,3 +51,6 @@ migrations.json
 .claude/settings.local.json
 # SQLite
 *.db
+
+# Env
+.env
