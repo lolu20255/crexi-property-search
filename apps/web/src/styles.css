@@ -1,4 +1,29 @@
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
+
+/* Inter is the app's main font (matches crexi.com). Self-hosted from npm, so SSR pages need no third-party request. */
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The prebuilt Material theme hardcodes Roboto in its typography tokens; point them all at Inter. */
+html {
+    --mat-sys-body-large-font: var(--font-sans);
+    --mat-sys-body-medium-font: var(--font-sans);
+    --mat-sys-body-small-font: var(--font-sans);
+    --mat-sys-display-large-font: var(--font-sans);
+    --mat-sys-display-medium-font: var(--font-sans);
+    --mat-sys-display-small-font: var(--font-sans);
+    --mat-sys-headline-large-font: var(--font-sans);
+    --mat-sys-headline-medium-font: var(--font-sans);
+    --mat-sys-headline-small-font: var(--font-sans);
+    --mat-sys-label-large-font: var(--font-sans);
+    --mat-sys-label-medium-font: var(--font-sans);
+    --mat-sys-label-small-font: var(--font-sans);
+    --mat-sys-title-large-font: var(--font-sans);
+    --mat-sys-title-medium-font: var(--font-sans);
+    --mat-sys-title-small-font: var(--font-sans);
+}
 
 html,
 body {
@@ -6,5 +31,5 @@ body {
 }
 body {
     margin: 0;
-    font-family: Roboto, 'Helvetica Neue', sans-serif;
+    font-family: var(--font-sans);
 }
