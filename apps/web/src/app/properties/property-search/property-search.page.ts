@@ -4,7 +4,7 @@ import { PropertySearchStore } from '../data-access/property-search.store';
 import { PropertyCardComponent } from '../property-card/property-card.component';
 
 const SKELETON_CARD_COUNT = 8;
-const PRIORITY_IMAGE_COUNT = 4; // Roughly the first row on wide screens, the likely LCP candidates.
+const PRIORITY_IMAGE_COUNT = 8; // Two rows on wide screens: on a tall viewport the LCP image can sit in row two.
 
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
