@@ -1,14 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
-import { Paginated, PropertySummary } from '@crexi/shared/models';
+import { DEFAULT_PAGE_SIZE, Paginated, PropertySearchQuery, PropertySummary } from '@crexi/shared/models';
 import { tapResponse } from '@ngrx/operators';
 import { patchState, signalStore, withComputed, withHooks, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap, tap } from 'rxjs';
 import { PropertiesApiService } from './properties-api.service';
-import { PropertySearchQuery } from './property-search-query.model';
 
-const DEFAULT_PAGE_SIZE = 24;
 const NETWORK_ERROR_MESSAGE = 'We could not reach the server. Check your connection and try again.';
 const GENERIC_ERROR_MESSAGE = 'Something went wrong while loading properties. Please try again.';
 const INITIAL_STATE: PropertySearchState = {
@@ -34,10 +32,11 @@ export interface PropertySearchState {
 /** Search results state. Provide it at the page level so every visit starts from a fresh query. */
 export const PropertySearchStore = signalStore(
     withState(INITIAL_STATE),
-    withComputed(({ items, status }) => ({
+    withComputed(({ items, status, total }) => ({
         isLoading: computed(() => status() === 'loading'),
         hasError: computed(() => status() === 'error'),
-        isEmpty: computed(() => status() === 'loaded' && items().length === 0),
+        isEmpty: computed(() => status() === 'loaded' && total() === 0),
+        isPageOutOfRange: computed(() => status() === 'loaded' && items().length === 0 && total() > 0),
         hasResults: computed(() => status() === 'loaded' && items().length > 0),
     })),
     withMethods((store, api = inject(PropertiesApiService)) => {
@@ -54,6 +53,7 @@ export const PropertySearchStore = signalStore(
         return {
             load,
             reload: () => load({ page: store.page(), pageSize: store.pageSize() }),
+            loadFirstPage: () => load({ page: 1, pageSize: store.pageSize() }),
         };
 
     }),

@@ -4,14 +4,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 
+const NAVIGATION_LINKS: NavigationLink[] = [
+    { label: 'Search properties', path: '/properties' },
+];
+
 interface NavigationLink {
     label: string;
     path: string;
 }
-
-const NAVIGATION_LINKS: NavigationLink[] = [
-    { label: 'Search properties', path: '/properties' },
-];
 
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,

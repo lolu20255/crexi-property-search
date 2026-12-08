@@ -12,12 +12,13 @@ describe('AppComponent', () => {
 
     });
 
-    it('should render title', () => {
+    it('leaves the page heading to the routed page', () => {
 
         const fixture = TestBed.createComponent(AppComponent);
         fixture.detectChanges();
         const compiled = fixture.nativeElement as HTMLElement;
-        expect(compiled.querySelector('h1')?.textContent).toContain('Property Search');
+        expect(compiled.querySelector('header a[href="/properties"]')?.textContent).toContain('CREXI Search');
+        expect(compiled.querySelector('h1')).toBeNull();
 
     });
 

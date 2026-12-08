@@ -1,7 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
 
 const PROPERTIES_API = '**/api/properties?*';
-const DEFAULT_PAGE_SIZE = 24;
+const DEFAULT_PAGE_SIZE = 24; // Mirrors @crexi/shared/models: the untagged e2e project fails Nx module boundaries.
 const NETWORK_ERROR_MESSAGE = 'We could not reach the server. Check your connection and try again.';
 const EMPTY_PAGE = { items: [], total: 0, page: 1, pageSize: DEFAULT_PAGE_SIZE };
 
@@ -12,7 +12,20 @@ const EMPTY_PAGE = { items: [], total: 0, page: 1, pageSize: DEFAULT_PAGE_SIZE }
 async function openSearchViaClientNavigation (page: Page): Promise<void> {
 
     await page.goto('/properties/1');
+    await waitForHydration(page);
+    const searchRequest = page.waitForRequest(PROPERTIES_API); // Fails loudly if the mocked route is bypassed.
     await page.getByRole('link', { name: 'Back to search' }).click();
+    await searchRequest;
+
+}
+
+/**
+ * Angular strips the server-rendered `ngh` marker from a component once it hydrates (in dev and prod builds).
+ * Before that, the router link has no click listener, so a click does a full SSR page load that skips page.route.
+ */
+async function waitForHydration (page: Page): Promise<void> {
+
+    await expect(page.locator('crx-property-detail-page')).not.toHaveAttribute('ngh');
 
 }
 

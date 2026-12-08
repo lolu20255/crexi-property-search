@@ -64,7 +64,33 @@ describe('PropertySearchStore', () => {
 
         search.mockReturnValue(of({ ...PAGE, items: [], total: 0 }));
 
-        expect(createStore().isEmpty()).toBe(true);
+        const store = createStore();
+
+        expect(store.isEmpty()).toBe(true);
+        expect(store.isPageOutOfRange()).toBe(false);
+
+    });
+
+    it('flags a page past the end as out of range, not empty', () => {
+
+        search.mockReturnValue(of({ ...PAGE, items: [], page: 99 }));
+
+        const store = createStore();
+
+        expect(store.isPageOutOfRange()).toBe(true);
+        expect(store.isEmpty()).toBe(false);
+        expect(store.hasResults()).toBe(false);
+
+    });
+
+    it('loads the first page with the current page size', () => {
+
+        search.mockReturnValue(of({ ...PAGE, items: [], page: 99, pageSize: 12 }));
+        const store = createStore();
+
+        store.loadFirstPage();
+
+        expect(search).toHaveBeenLastCalledWith({ page: 1, pageSize: 12 });
 
     });
 

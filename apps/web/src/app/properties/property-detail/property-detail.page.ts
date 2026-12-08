@@ -7,8 +7,8 @@ import { RouterLink } from '@angular/router';
     imports: [RouterLink],
     selector: 'crx-property-detail-page',
     template: `
+        <h1 class="mb-6 text-3xl font-bold">Property #{{ id() }}</h1>
         <a class="text-blue-700 underline" routerLink="/properties">Back to search</a>
-        <p class="mt-4">Property #{{ id() }}</p>
     `,
 })
 export default class PropertyDetailPage {

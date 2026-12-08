@@ -1,8 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Paginated, PropertySummary } from '@crexi/shared/models';
+import { Paginated, PropertySearchQuery, PropertySummary } from '@crexi/shared/models';
 import { Observable } from 'rxjs';
-import { PropertySearchQuery } from './property-search-query.model';
 
 const PROPERTIES_URL = '/api/properties';
 

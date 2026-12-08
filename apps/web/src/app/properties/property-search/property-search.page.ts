@@ -21,8 +21,13 @@ export default class PropertySearchPage {
     protected readonly skeletonCards = Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => index);
     protected readonly priorityImageCount = PRIORITY_IMAGE_COUNT;
     protected readonly store = inject(PropertySearchStore);
-    protected readonly resultCountLabel = computed(() => {
+    protected readonly resultCountLabel = computed(() => { // Blank unless results show, so the live region stays quiet.
 
+        if (!this.store.hasResults()) {
+
+            return '';
+
+        }
         const total = this.store.total();
         return `${total.toLocaleString('en-US')} ${total === 1 ? 'property' : 'properties'}`;
 
